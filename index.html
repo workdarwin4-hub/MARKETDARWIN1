@@ -52,7 +52,7 @@
             font-size: 14px;
             color: #334155;
         }
-        input, select, textarea {
+        input, select {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid #cbd5e1;
@@ -60,7 +60,7 @@
             font-size: 14px;
             background-color: #f8fafc;
         }
-        input:focus, select:focus, textarea:focus {
+        input:focus, select:focus {
             outline: none;
             border-color: #831843;
             background-color: #fff;
@@ -130,19 +130,6 @@
         }
         .status-accepted { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
         .status-rejected { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-
-        .optional-qc-box {
-            background: #fff1f2;
-            border: 1px dashed #fda4af;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-        }
-        .optional-qc-box h3 {
-            margin: 0 0 8px 0;
-            font-size: 14px;
-            color: #831843;
-        }
 
         .modal {
             display: none;
@@ -249,18 +236,6 @@
         </div>
     </div>
 
-    <!-- قسم فحص الجودة والدمدج الاختياري -->
-    <div class="optional-qc-box">
-        <h3>فحص الجودة والدمدج (اختياري)</h3>
-        <div class="form-group" style="margin-bottom: 8px;">
-            <label style="font-size: 13px;">التقاط صور للمنتج من زوايا مختلفة (حتى 3 صور):</label>
-            <input type="file" id="qcImages" accept="image/*" multiple style="font-size: 12px; padding: 6px;">
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-            <input type="text" id="qcNotes" placeholder="ملاحظات المندوب عن حالة التلف (إن وجدت)..." style="font-size: 13px;">
-        </div>
-    </div>
-
     <button class="calc-btn" onclick="calculateReturn()">فحص السحب وتسجيل العملية</button>
     <button class="admin-btn" onclick="openAdminModal()">لوحة تحكم الآدمن (السجلات وإدارة الـ HR IDs)</button>
 
@@ -311,7 +286,7 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // جدول قواعد OOV والسحب قبل الانتهاء حسب الصورة المرفقة[span_0](start_span)[span_0](end_span)
+    // جدول قواعد OOV والسحب قبل الانتهاء حسب الصورة المرفقة[span_1](start_span)[span_1](end_span)
     const oovTable = [
         { shelfLife: 5,    oov: 4,    pullBefore: 1,  label: "يتسحب قبل الانتهاء ب يوم واحد" },
         { shelfLife: 6,    oov: 5,    pullBefore: 1,  label: "يتسحب قبل الانتهاء ب يوم واحد" },
@@ -485,8 +460,6 @@
         }
 
         returnLogs.slice().reverse().forEach(log => {
-            const qcText = log.qcNotes ? `<div style="font-size:11px; color:#b45309; margin-top:2px;">ملاحظات QC: ${log.qcNotes}</div>` : '';
-            const imagesText = (log.imageCount && log.imageCount > 0) ? `<div style="font-size:11px; color:#0369a1;">📸 تم إرفاق ${log.imageCount} صور للفحص</div>` : '';
             const reasonText = log.reason ? `<div style="font-size:11px; color:#991b1b;">السبب: ${log.reason}</div>` : '';
             logsContainer.innerHTML += `
                 <div class="list-item" style="flex-direction: column; align-items: flex-start; gap: 2px;">
@@ -497,8 +470,6 @@
                     <div style="font-size: 12px; color: #334155;">صلاحية الجدول: ${log.shelfLife} يوم | OOV: ${log.oov} | متبقي: ${log.daysLeft} يوم | السحب قبل الانتهاء: ${log.pullBefore} يوم</div>
                     <div style="font-size: 12px; font-weight: bold; color: ${log.color};">النتيجة: ${log.result}</div>
                     ${reasonText}
-                    ${qcText}
-                    ${imagesText}
                 </div>
             `;
         });
@@ -522,9 +493,6 @@
 
     function calculateReturn() {
         const inputType = document.getElementById('inputType').value;
-        const qcNotes = document.getElementById('qcNotes').value.trim();
-        const qcImagesInput = document.getElementById('qcImages');
-        const imageCount = qcImagesInput.files ? qcImagesInput.files.length : 0;
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -632,15 +600,10 @@
             result: resultText,
             reason: reasonMessage ? reasonMessage.replace(/<[^>]+>/g, ' ') : '',
             color: resultColor,
-            time: timeString,
-            qcNotes: qcNotes || '',
-            imageCount: imageCount
+            time: timeString
         });
 
         db.ref('returnLogs').set(returnLogs);
-
-        document.getElementById('qcNotes').value = '';
-        document.getElementById('qcImages').value = '';
     }
 </script>
 
