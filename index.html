@@ -131,6 +131,59 @@
         .status-accepted { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
         .status-rejected { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
 
+        .support-box {
+            margin-top: 18px;
+            padding: 14px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            text-align: right;
+        }
+        .support-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #166534;
+            margin-bottom: 6px;
+        }
+        .support-note {
+            font-size: 12px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .support-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .wa-btn {
+            flex: 1;
+            min-width: 140px;
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .wa-btn:hover { background-color: #15803d; }
+
+        .dev-footer {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .dev-footer strong {
+            color: #831843;
+        }
+
         .modal {
             display: none;
             position: fixed;
@@ -209,12 +262,38 @@
     <div class="form-group">
         <label>طريقة إدخال الصلاحية:</label>
         <select id="inputType" onchange="toggleInputMode()">
-            <option value="dates">تاريخ إنتاج وتاريخ انتهاء</option>
+            <option value="prodAndDuration">تاريخ إنتاج + المدة (بدون تاريخ انتهاء)</option>
+            <option value="dates">تاريخ إنتاج + تاريخ انتهاء</option>
             <option value="shelfLifeOnly">صلاحية المنتج بالأيام + تاريخ الانتهاء</option>
         </select>
     </div>
 
-    <div id="datesMode">
+    <!-- وضع تاريخ الإنتاج + المدة (بدون تاريخ انتهاء) -->
+    <div id="prodAndDurationMode">
+        <div class="form-group">
+            <label for="prodDateOnly">تاريخ الإنتاج:</label>
+            <input type="date" id="prodDateOnly">
+        </div>
+        <div class="form-group">
+            <label for="durationPreset">مدة الصلاحية:</label>
+            <select id="durationPreset" onchange="toggleCustomDuration()">
+                <option value="60">شهرين (60 يوم)</option>
+                <option value="90">3 شهور (90 يوم)</option>
+                <option value="180">6 شهور (180 يوم)</option>
+                <option value="365">سنة (365 يوم)</option>
+                <option value="730">سنتين (730 يوم)</option>
+                <option value="1094">3 سنين (1094 يوم)</option>
+                <option value="custom">مدة مخصصة بالأيام...</option>
+            </select>
+        </div>
+        <div class="form-group" id="customDurationBox" style="display: none;">
+            <label for="customDurationDays">اكتب المدة بالأيام:</label>
+            <input type="number" id="customDurationDays" min="1" placeholder="مثال: 5 أو 18 أو 45">
+        </div>
+    </div>
+
+    <!-- وضع تاريخ الإنتاج + تاريخ الانتهاء -->
+    <div id="datesMode" style="display: none;">
         <div class="form-group">
             <label for="prodDate">تاريخ الإنتاج:</label>
             <input type="date" id="prodDate">
@@ -225,10 +304,11 @@
         </div>
     </div>
 
+    <!-- وضع صلاحية بالأيام + تاريخ الانتهاء -->
     <div id="shelfLifeOnlyMode" style="display: none;">
         <div class="form-group">
             <label for="shelfLifeDaysInput">صلاحية المنتج الإجمالية (بالأيام):</label>
-            <input type="number" id="shelfLifeDaysInput" min="1" placeholder="مثال: 30 أو 90 أو 180">
+            <input type="number" id="shelfLifeDaysInput" min="1" placeholder="مثال: 5 أو 18 أو 90">
         </div>
         <div class="form-group">
             <label for="itemExpiryDate">تاريخ الانتهاء للمنتج:</label>
@@ -244,6 +324,22 @@
         <div class="rule-details" id="ruleDetailsBox"></div>
         <div id="statusBadgeContainer"></div>
         <div class="reject-reason-box" id="rejectReasonBox"></div>
+    </div>
+
+    <!-- قسم فريق الدعم واتساب -->
+    <div class="support-box">
+        <div class="support-title">فريق الدعم (واتساب)</div>
+        <div class="support-note">
+            لو فيه أي مشكلة أو الفرع بيسأل الرفض ليه أو منتج متسقط بإيميل، تواصل فوراً مع فريق الدعم وهتتبعت تفاصيل المنتج تلقائياً — ولو متسقط بإيميل ابعتلهم صورة الإيميل عشان يأكدوا السحب لأن المرتجعات اللي بإيميل ليها حالة خاصة.
+        </div>
+        <div class="support-buttons">
+            <button class="wa-btn" onclick="contactSupport('201151724222', 'أحمد صلاح')">أحمد صلاح (+201151724222)</button>
+            <button class="wa-btn" onclick="contactSupport('201118987697', 'بلال أيوب')">بلال أيوب (+201118987697)</button>
+        </div>
+    </div>
+
+    <div class="dev-footer">
+        مطور الموقع: <strong>Ziad Darwin</strong>
     </div>
 </div>
 
@@ -286,7 +382,7 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // جدول قواعد OOV والسحب قبل الانتهاء حسب الصورة المرفقة[span_1](start_span)[span_1](end_span)
+    // جدول قواعد OOV والسحب قبل الانتهاء حسب الصورة المرفقة[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
     const oovTable = [
         { shelfLife: 5,    oov: 4,    pullBefore: 1,  label: "يتسحب قبل الانتهاء ب يوم واحد" },
         { shelfLife: 6,    oov: 5,    pullBefore: 1,  label: "يتسحب قبل الانتهاء ب يوم واحد" },
@@ -325,10 +421,18 @@
         return bestMatch;
     }
 
+    function addDaysToDate(dateObj, days) {
+        const result = new Date(dateObj.getTime());
+        result.setDate(result.getDate() + days);
+        result.setHours(0, 0, 0, 0);
+        return result;
+    }
+
     let currentHrId = '';
     let allowedUsers = [];
     let adminPass = 'ADMIN';
     let returnLogs = [];
+    let lastCalculationData = null;
 
     db.ref('settings/adminPass').on('value', (snapshot) => {
         if (snapshot.exists()) adminPass = snapshot.val();
@@ -477,19 +581,21 @@
 
     function toggleInputMode() {
         const mode = document.getElementById('inputType').value;
-        if (mode === 'dates') {
-            document.getElementById('datesMode').style.display = 'block';
-            document.getElementById('shelfLifeOnlyMode').style.display = 'none';
-        } else {
-            document.getElementById('datesMode').style.display = 'none';
-            document.getElementById('shelfLifeOnlyMode').style.display = 'block';
-            document.getElementById('itemExpiryDate').valueAsDate = new Date();
-        }
+        document.getElementById('prodAndDurationMode').style.display = mode === 'prodAndDuration' ? 'block' : 'none';
+        document.getElementById('datesMode').style.display = mode === 'dates' ? 'block' : 'none';
+        document.getElementById('shelfLifeOnlyMode').style.display = mode === 'shelfLifeOnly' ? 'block' : 'none';
     }
 
-    document.getElementById('expiryDate').valueAsDate = new Date();
-    document.getElementById('prodDate').valueAsDate = new Date();
-    document.getElementById('itemExpiryDate').valueAsDate = new Date();
+    function toggleCustomDuration() {
+        const preset = document.getElementById('durationPreset').value;
+        document.getElementById('customDurationBox').style.display = preset === 'custom' ? 'block' : 'none';
+    }
+
+    const todayDefault = new Date();
+    document.getElementById('prodDateOnly').valueAsDate = todayDefault;
+    document.getElementById('prodDate').valueAsDate = todayDefault;
+    document.getElementById('expiryDate').valueAsDate = todayDefault;
+    document.getElementById('itemExpiryDate').valueAsDate = todayDefault;
 
     function calculateReturn() {
         const inputType = document.getElementById('inputType').value;
@@ -500,7 +606,29 @@
         let expiryDateObj = null;
         let totalShelfLifeDays = 0;
 
-        if (inputType === 'dates') {
+        if (inputType === 'prodAndDuration') {
+            const prodInput = document.getElementById('prodDateOnly').value;
+            if (!prodInput) {
+                alert('الرجاء إدخال تاريخ الإنتاج');
+                return;
+            }
+            const prodDateObj = new Date(prodInput);
+            prodDateObj.setHours(0, 0, 0, 0);
+
+            const preset = document.getElementById('durationPreset').value;
+            if (preset === 'custom') {
+                const customDays = parseInt(document.getElementById('customDurationDays').value, 10);
+                if (!customDays || customDays <= 0) {
+                    alert('الرجاء إدخال مدة صحيحة بالأيام');
+                    return;
+                }
+                totalShelfLifeDays = customDays;
+            } else {
+                totalShelfLifeDays = parseInt(preset, 10);
+            }
+
+            expiryDateObj = addDaysToDate(prodDateObj, totalShelfLifeDays);
+        } else if (inputType === 'dates') {
             const prodInput = document.getElementById('prodDate').value;
             const expiryInput = document.getElementById('expiryDate').value;
             if (!prodInput || !expiryInput) {
@@ -531,6 +659,7 @@
 
         const daysLeft = Math.ceil((expiryDateObj - today) / (1000 * 60 * 60 * 24));
         const rule = findMatchingRule(totalShelfLifeDays);
+        const expiryFormatted = expiryDateObj.toLocaleDateString('ar-EG');
 
         const resultBox = document.getElementById('resultBox');
         const daysLeftText = document.getElementById('daysLeftText');
@@ -538,41 +667,63 @@
         const badgeContainer = document.getElementById('statusBadgeContainer');
         const rejectReasonBox = document.getElementById('rejectReasonBox');
 
-        daysLeftText.innerHTML = `عدد الأيام المتبقية على الانتهاء: <strong>${daysLeft} يوم</strong>`;
+        if (daysLeft < 0) {
+            daysLeftText.innerHTML = `الأيام المتبقية على الانتهاء: <strong>${daysLeft} يوم</strong> (منتهي بقاله <strong>${Math.abs(daysLeft)}</strong> يوم)`;
+        } else if (daysLeft === 0) {
+            daysLeftText.innerHTML = `الأيام المتبقية على الانتهاء: <strong>0 يوم</strong> (ينتهي اليوم)`;
+        } else {
+            daysLeftText.innerHTML = `الأيام المتبقية على الانتهاء: <strong>${daysLeft} يوم</strong>`;
+        }
+
         ruleDetailsBox.innerHTML = `
-            • صلاحية المنتج المحسوبة: <strong>${totalShelfLifeDays} يوم</strong> (المطابق في الجدول: <strong>${rule.shelfLife} يوم</strong>)<br>
-            • قيمة <strong>OOV</strong>: <strong>${rule.oov}</strong><br>
-            • عدد الأيام اللي المفروض تسحب فيها: <strong>آخر ${rule.pullBefore} يوم قبل الانتهاء</strong> (${rule.label})
+            • تاريخ الانتهاء: <strong>${expiryFormatted}</strong><br>
+            • صلاحية المنتج: <strong>${totalShelfLifeDays} يوم</strong> (المطابق في الجدول: <strong>${rule.shelfLife} يوم</strong>)<br>
+            • السحب قبل الانتهاء بالضبط: <strong>${rule.pullBefore} يوم</strong> (${rule.label})
         `;
 
         let resultText = '';
         let resultColor = '#166534';
         let badgeClass = 'status-accepted';
         let reasonMessage = '';
+        let plainReason = '';
 
         if (daysLeft < 0) {
+            const expiredAgo = Math.abs(daysLeft);
             resultText = 'متسحبش المرتجع ❌';
             resultColor = '#991b1b';
             badgeClass = 'status-rejected';
+            plainReason = `المنتج منتهي الصلاحية بقاله ${expiredAgo} يوم. عدد الأيام الفاضلة: ${daysLeft} يوم. المفروض يتسحب قبل الانتهاء بـ ${rule.pullBefore} يوم بالضبط.`;
             reasonMessage = `
-                <strong>السبب:</strong> المنتج منتهي الصلاحية بالفعل (متأخر ${Math.abs(daysLeft)} يوم عن تاريخ الانتهاء).<br>
-                <strong>الأيام الفاضلة على الانتهاء:</strong> ${daysLeft} يوم (منتهي).<br>
-                <strong>الأيام اللي المفروض يسحب فيها:</strong> آخر <strong>${rule.pullBefore}</strong> يوم قبل الانتهاء (${rule.label}).
+                <strong>السبب:</strong> المنتج منتهي الصلاحية بالفعل (منتهي بقاله <strong>${expiredAgo}</strong> يوم).<br>
+                <strong>الأيام الفاضلة على الانتهاء:</strong> <strong>${daysLeft}</strong> يوم.<br>
+                <strong>الأيام اللي المفروض يسحب فيها:</strong> قبل الانتهاء بـ <strong>${rule.pullBefore}</strong> يوم بالضبط (${rule.label}).
             `;
-        } else if (daysLeft <= rule.pullBefore) {
+        } else if (daysLeft === rule.pullBefore) {
             resultText = 'اسحب المرتجع ✅';
             resultColor = '#166534';
             badgeClass = 'status-accepted';
             reasonMessage = '';
-        } else {
-            const daysUntilPull = daysLeft - rule.pullBefore;
+            plainReason = 'مطابق لعدد أيام السحب المحددة في الجدول.';
+        } else if (daysLeft < rule.pullBefore) {
             resultText = 'متسحبش المرتجع ❌';
             resultColor = '#991b1b';
             badgeClass = 'status-rejected';
+            const sameDayNote = daysLeft === 0 ? ' (ينتهي اليوم)' : '';
+            plainReason = `الأيام الفاضلة (${daysLeft} يوم) أقل من المدة المطلوبة في الجدول (${rule.pullBefore} يوم). المفروض يتسحب قبل الانتهاء بـ ${rule.pullBefore} يوم بالضبط.`;
             reasonMessage = `
-                <strong>السبب:</strong> المنتج لسه بدري على سحبه ولم يصل لموعد السحب المسموح (فاضل <strong>${daysUntilPull}</strong> يوم على بدء السحب).<br>
+                <strong>السبب:</strong> الأيام الفاضلة (<strong>${daysLeft}</strong> يوم${sameDayNote}) أقل من المدة المطلوبة في الجدول (<strong>${rule.pullBefore}</strong> يوم).<br>
                 <strong>الأيام الفاضلة على الانتهاء:</strong> <strong>${daysLeft}</strong> يوم.<br>
-                <strong>الأيام اللي المفروض يسحب فيها:</strong> آخر <strong>${rule.pullBefore}</strong> يوم قبل الانتهاء (${rule.label}).
+                <strong>الأيام اللي المفروض يسحب فيها:</strong> قبل الانتهاء بـ <strong>${rule.pullBefore}</strong> يوم بالضبط (${rule.label}).
+            `;
+        } else {
+            resultText = 'متسحبش المرتجع ❌';
+            resultColor = '#991b1b';
+            badgeClass = 'status-rejected';
+            plainReason = `الأيام الفاضلة (${daysLeft} يوم) أكتر من المدة المطلوبة في الجدول (${rule.pullBefore} يوم). المفروض يتسحب قبل الانتهاء بـ ${rule.pullBefore} يوم بالضبط.`;
+            reasonMessage = `
+                <strong>السبب:</strong> الأيام الفاضلة (<strong>${daysLeft}</strong> يوم) أكتر من المدة المطلوبة في الجدول (<strong>${rule.pullBefore}</strong> يوم).<br>
+                <strong>الأيام الفاضلة على الانتهاء:</strong> <strong>${daysLeft}</strong> يوم.<br>
+                <strong>الأيام اللي المفروض يسحب فيها:</strong> قبل الانتهاء بـ <strong>${rule.pullBefore}</strong> يوم بالضبط (${rule.label}).
             `;
         }
 
@@ -587,6 +738,17 @@
         }
 
         resultBox.classList.add('show');
+
+        lastCalculationData = {
+            hrId: currentHrId || 'غير محدد',
+            expiryDate: expiryFormatted,
+            shelfLife: totalShelfLifeDays,
+            tableShelfLife: rule.shelfLife,
+            pullBefore: rule.pullBefore,
+            daysLeft: daysLeft,
+            result: resultText,
+            reason: plainReason
+        };
 
         const now = new Date();
         const timeString = now.toLocaleDateString('ar-EG') + ' ' + now.toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
@@ -604,6 +766,33 @@
         });
 
         db.ref('returnLogs').set(returnLogs);
+    }
+
+    function contactSupport(phone, supportName) {
+        let message = '';
+        if (lastCalculationData) {
+            const isRejected = lastCalculationData.result.includes('متسحبش');
+            const branchNote = isRejected
+                ? `\nالفرع بيسأل الرفض ليه: ${lastCalculationData.reason}`
+                : '';
+
+            message = `السلام عليكم يا ${supportName}،\n` +
+                `HR ID: ${lastCalculationData.hrId}\n` +
+                `صلاحية المنتج: ${lastCalculationData.shelfLife} يوم (الجدول: ${lastCalculationData.tableShelfLife} يوم)\n` +
+                `تاريخ الانتهاء: ${lastCalculationData.expiryDate}\n` +
+                `عدد الأيام المتبقية: ${lastCalculationData.daysLeft} يوم\n` +
+                `المفروض يتسحب قبل الانتهاء بـ: ${lastCalculationData.pullBefore} يوم\n` +
+                `قرار النظام: ${lastCalculationData.result}` +
+                branchNote +
+                `\n(ملاحظة: لو المنتج متسقط بإيميل هبعتلك صورة الإيميل حالاً للتأكيد).`;
+        } else {
+            message = `السلام عليكم يا ${supportName}،\n` +
+                `HR ID: ${currentHrId || 'غير محدد'}\n` +
+                `محتاج مساعدة بخصوص مرتجع / استفسار فرع (ولو متسقط بإيميل هبعتلك صورة الإيميل حالاً).`;
+        }
+
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
     }
 </script>
 
