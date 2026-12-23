@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MARKET - نظام إدارة المرتجعات السحابي (OOV)</title>
+    <title>MARKET - نظام إدارة المرتجعات (OOV)</title>
     <!-- استدعاء مكتبة Firebase -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -84,10 +84,13 @@
         }
         .top-bar {
             display: flex;
-            justify-content: flex-start;
-            margin-bottom: 8px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
         }
-        .theme-btn {
+        .top-btn {
             background: var(--surface);
             color: var(--text);
             border: 1px solid var(--border);
@@ -97,9 +100,7 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .theme-btn:hover {
-            background: var(--result-bg);
-        }
+        .top-btn:hover { background: var(--result-bg); }
         h1 {
             text-align: center;
             color: var(--accent);
@@ -113,9 +114,7 @@
             font-size: 13px;
             margin-bottom: 20px;
         }
-        .form-group {
-            margin-bottom: 14px;
-        }
+        .form-group { margin-bottom: 14px; }
         label {
             display: block;
             margin-bottom: 6px;
@@ -172,11 +171,7 @@
             text-align: center;
         }
         .result-box.show { display: block; }
-        .days-left {
-            font-size: 15px;
-            color: var(--text);
-            margin-bottom: 6px;
-        }
+        .days-left { font-size: 15px; color: var(--text); margin-bottom: 6px; }
         .rule-details {
             font-size: 13px;
             color: var(--text);
@@ -220,9 +215,7 @@
             font-size: 12px;
             color: var(--muted);
         }
-        .dev-footer strong {
-            color: var(--accent);
-        }
+        .dev-footer strong { color: var(--accent); }
 
         .modal {
             display: none;
@@ -240,7 +233,7 @@
             padding: 24px;
             border-radius: 12px;
             width: 100%;
-            max-width: 560px;
+            max-width: 600px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.2);
             position: relative;
             max-height: 90vh;
@@ -262,7 +255,7 @@
             padding-bottom: 4px;
         }
         .list-box {
-            max-height: 170px;
+            max-height: 180px;
             overflow-y: auto;
             border: 1px solid var(--border-soft);
             border-radius: 6px;
@@ -278,11 +271,7 @@
             font-size: 13px;
         }
         .list-item:last-child { border-bottom: none; }
-        .delete-btn {
-            color: var(--bad-text);
-            cursor: pointer;
-            font-weight: bold;
-        }
+        .delete-btn { color: var(--bad-text); cursor: pointer; font-weight: bold; }
         .excel-box {
             background: var(--surface);
             border: 1px dashed var(--border);
@@ -290,11 +279,49 @@
             padding: 12px;
             margin-bottom: 12px;
         }
-        .hint {
+        .hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .stat-num { font-size: 18px; font-weight: 800; color: var(--accent); }
+        .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+        .online-box {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .online-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .online-pill {
+            display: inline-block;
+            background: var(--ok-bg);
+            color: var(--ok-text);
+            border: 1px solid var(--ok-border);
+            padding: 3px 8px;
+            border-radius: 12px;
             font-size: 12px;
-            color: var(--muted);
-            margin-top: 6px;
-            line-height: 1.5;
+            margin: 2px;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -302,9 +329,9 @@
 
 <div id="authScreen" class="modal" style="display: flex;">
     <div class="modal-content" style="text-align: center; max-width: 400px;">
-        <h2 style="color: var(--accent); margin-top:0;">تسجيل دخول المناديب</h2>
-        <p style="font-size: 13px; color: var(--muted);">الرجاء إدخال الـ HR ID الخاص بك للمتابعة</p>
-        <input type="text" id="loginHrInput" placeholder="أدخل HR ID هنا" style="text-align: center; margin-bottom: 15px;">
+        <h2 style="color: var(--accent); margin-top:0;">تسجيل الدخول</h2>
+        <p style="font-size: 13px; color: var(--muted);">أدخل الـ HR ID الخاص بك (أو كلمة مرور الأدمن)</p>
+        <input type="text" id="loginHrInput" placeholder="أدخل HR ID هنا" style="text-align: center; margin-bottom: 15px;" onkeydown="if(event.key==='Enter') verifyLogin()">
         <button class="calc-btn" onclick="verifyLogin()">دخول</button>
         <div id="loginError" style="color: var(--bad-text); font-size: 13px; margin-top: 10px;"></div>
     </div>
@@ -312,7 +339,8 @@
 
 <div class="container" id="mainApp" style="opacity: 0.3; pointer-events: none;">
     <div class="top-bar">
-        <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">ثيم أبيض وأسود</button>
+        <button class="top-btn" id="themeToggleBtn" onclick="toggleTheme()">ثيم أبيض وأسود</button>
+        <button class="top-btn" onclick="logoutUser()">تسجيل خروج / تبديل HR ID</button>
     </div>
 
     <h1>MARKET - حاسبة سحب المرتجعات (OOV)</h1>
@@ -373,7 +401,6 @@
     </div>
 
     <button class="calc-btn" onclick="calculateReturn()">فحص السحب وتسجيل العملية</button>
-    <button class="admin-btn" onclick="openAdminModal()">لوحة تحكم الآدمن (السجلات وإدارة الـ HR IDs)</button>
 
     <div id="resultBox" class="result-box">
         <div class="days-left" id="daysLeftText"></div>
@@ -392,6 +419,36 @@
         <span class="close-btn" onclick="closeAdminModal()">&times;</span>
         <h2 style="color: var(--text); font-size: 18px; margin-top:0;">لوحة تحكم الآدمن</h2>
 
+        <!-- المتصلون الآن (أونلاين) -->
+        <div class="online-box">
+            <div class="online-header">
+                <span>المتصلون الآن (أونلاين)</span>
+                <span id="onlineCountBadge">0 متصل</span>
+            </div>
+            <div id="onlineUsersList"><span class="hint">لا يوجد مستخدمون متصلون حالياً</span></div>
+        </div>
+
+        <!-- عداد الإحصائيات -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num" id="statTotal">0</div>
+                <div class="stat-label">إجمالي الفحوصات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="statAccepted">0</div>
+                <div class="stat-label">مقبول للسحب ✅</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="statRejected">0</div>
+                <div class="stat-label">مرفوض ❌</div>
+            </div>
+        </div>
+
+        <!-- بحث بالـ HR ID أو الاسم -->
+        <div class="form-group" style="margin-bottom: 10px;">
+            <input type="text" id="adminSearchInput" placeholder="بحث بالـ HR ID أو اسم المندوب (في السجلات واليوزرز)..." oninput="renderAdminData()">
+        </div>
+
         <div class="section-title">تغيير كلمة مرور الآدمن</div>
         <div class="form-group" style="margin-bottom: 8px;">
             <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة للآدمن">
@@ -403,7 +460,6 @@
 
         <div class="section-title" style="margin-top: 20px;">إدارة الـ HR IDs المصرح لها بالدخول</div>
 
-        <!-- استيراد من شيت إكسيل -->
         <div class="excel-box">
             <label for="excelHrInput" style="margin-bottom: 6px;">رفع شيت إكسيل (Excel / CSV) لإضافة الأسماء والـ HR IDs تلقائياً:</label>
             <input type="file" id="excelHrInput" accept=".xlsx,.xls,.csv" onchange="importHrFromExcel(event)">
@@ -413,7 +469,6 @@
             <button class="secondary-btn" onclick="downloadSampleExcel()">تحميل شيت إكسيل نموذج جاهز</button>
         </div>
 
-        <!-- الإضافة اليدوية -->
         <div class="form-group" style="margin-bottom: 8px;">
             <input type="text" id="newHrId" placeholder="إضافة يدوية: أدخل HR ID (مثل HR1002)" style="margin-bottom: 8px;">
             <input type="text" id="newHrName" placeholder="اختياري: اسم المندوب أو صاحب الـ ID">
@@ -421,6 +476,8 @@
         <button class="admin-btn" style="margin-top:0; margin-bottom: 10px;" onclick="addAllowedHr()">إضافة يدوية للسماح بالدخول</button>
 
         <div class="list-box" id="hrListContainer"></div>
+
+        <button class="secondary-btn" style="margin-top: 14px;" onclick="logoutUser()">تسجيل خروج من الأدمن</button>
     </div>
 </div>
 
@@ -541,12 +598,18 @@
     }
 
     let currentHrId = '';
+    let presenceRef = null;
     let allowedUsers = [];
-    let adminPass = 'ADMIN';
+    let adminPass = 'darwin101';
     let returnLogs = [];
+    let onlineUsers = {};
 
     db.ref('settings/adminPass').on('value', (snapshot) => {
-        if (snapshot.exists()) adminPass = snapshot.val();
+        if (snapshot.exists() && snapshot.val()) {
+            adminPass = String(snapshot.val());
+        } else {
+            db.ref('settings/adminPass').set('darwin101');
+        }
     });
 
     db.ref('allowedUsers').on('value', (snapshot) => {
@@ -564,7 +627,6 @@
             }));
         } else {
             const defaults = [
-                { id: 'ADMIN', name: 'الآدمن الرئيسي' },
                 { id: '12345', name: 'مندوب تجريبي' }
             ];
             const updates = {};
@@ -576,7 +638,7 @@
         }
     });
 
-    db.ref('returnLogs').limitToLast(200).on('value', (snapshot) => {
+    db.ref('returnLogs').limitToLast(500).on('value', (snapshot) => {
         if (snapshot.exists()) {
             const data = snapshot.val();
             returnLogs = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
@@ -588,12 +650,70 @@
         }
     });
 
+    db.ref('onlineUsers').on('value', (snapshot) => {
+        onlineUsers = snapshot.exists() ? snapshot.val() : {};
+        renderOnlineUsers();
+    });
+
+    function startPresence(id, name, role) {
+        stopPresence();
+        const sessionKey = `${toDbKey(id)}_${Date.now()}`;
+        presenceRef = db.ref(`onlineUsers/${sessionKey}`);
+        const payload = {
+            id: id,
+            name: name || '',
+            role: role || 'user',
+            since: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+        };
+        presenceRef.set(payload);
+        presenceRef.onDisconnect().remove();
+    }
+
+    function stopPresence() {
+        if (presenceRef) {
+            presenceRef.remove();
+            presenceRef = null;
+        }
+    }
+
+    function renderOnlineUsers() {
+        const list = Object.values(onlineUsers || {}).filter(Boolean);
+        const badge = document.getElementById('onlineCountBadge');
+        const container = document.getElementById('onlineUsersList');
+        if (!badge || !container) return;
+
+        badge.innerText = `${list.length} متصل`;
+        if (list.length === 0) {
+            container.innerHTML = '<span class="hint">لا يوجد مستخدمون متصلون حالياً</span>';
+            return;
+        }
+
+        container.innerHTML = list.map(u => {
+            const label = u.role === 'admin'
+                ? `أدمن (${u.id})`
+                : (u.name ? `${u.id} — ${u.name}` : u.id);
+            return `<span class="online-pill">● ${label}</span>`;
+        }).join('');
+    }
+
     function verifyLogin() {
         const inputId = document.getElementById('loginHrInput').value.trim();
         const errorDiv = document.getElementById('loginError');
 
         if (!inputId) {
-            errorDiv.innerText = 'الرجاء إدخال الـ HR ID';
+            errorDiv.innerText = 'الرجاء إدخال الـ HR ID أو كلمة مرور الأدمن';
+            return;
+        }
+
+        if (inputId === adminPass) {
+            currentHrId = 'ADMIN';
+            errorDiv.innerText = '';
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('mainApp').style.opacity = '0.3';
+            document.getElementById('mainApp').style.pointerEvents = 'none';
+            startPresence('ADMIN', 'الآدمن', 'admin');
+            document.getElementById('adminModal').style.display = 'flex';
+            renderAdminData();
             return;
         }
 
@@ -602,27 +722,33 @@
         if (foundUser) {
             currentHrId = foundUser.name ? `${foundUser.id} (${foundUser.name})` : foundUser.id;
             document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('adminModal').style.display = 'none';
             document.getElementById('mainApp').style.opacity = '1';
             document.getElementById('mainApp').style.pointerEvents = 'auto';
             document.getElementById('userWelcome').innerText = `مرحباً بك (HR ID: ${currentHrId})`;
             errorDiv.innerText = '';
+            startPresence(foundUser.id, foundUser.name, 'user');
         } else {
             errorDiv.innerText = 'عذراً، هذا الـ HR ID غير مصرح له بالدخول أو محظور.';
         }
     }
 
-    function openAdminModal() {
-        const pass = prompt("أدخل كلمة مرور الآدمن الحالية:");
-        if (pass === adminPass) {
-            document.getElementById('adminModal').style.display = 'flex';
-            renderAdminData();
-        } else {
-            alert('كلمة المرور غير صحيحة');
-        }
+    function logoutUser() {
+        stopPresence();
+        currentHrId = '';
+        document.getElementById('loginHrInput').value = '';
+        document.getElementById('loginError').innerText = '';
+        document.getElementById('adminModal').style.display = 'none';
+        document.getElementById('mainApp').style.opacity = '0.3';
+        document.getElementById('mainApp').style.pointerEvents = 'none';
+        document.getElementById('authScreen').style.display = 'flex';
     }
 
     function closeAdminModal() {
         document.getElementById('adminModal').style.display = 'none';
+        if (currentHrId === 'ADMIN') {
+            logoutUser();
+        }
     }
 
     function changeAdminPassword() {
@@ -631,7 +757,7 @@
             db.ref('settings/adminPass').set(newPass).then(() => {
                 adminPass = newPass;
                 document.getElementById('newAdminPass').value = '';
-                alert('تم تغيير كلمة المرور سحابياً للجميع بنجاح');
+                alert('تم تغيير كلمة مرور الأدمن سحابياً بنجاح');
             });
         } else {
             alert('الرجاء إدخال كلمة مرور صحيحة');
@@ -754,28 +880,55 @@
     }
 
     function renderAdminData() {
+        renderOnlineUsers();
+
+        const searchEl = document.getElementById('adminSearchInput');
+        const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+        const total = returnLogs.length;
+        const accepted = returnLogs.filter(l => String(l.result || '').includes('✅')).length;
+        const rejected = total - accepted;
+
+        document.getElementById('statTotal').innerText = total;
+        document.getElementById('statAccepted').innerText = accepted;
+        document.getElementById('statRejected').innerText = rejected;
+
+        const filteredUsers = allowedUsers.filter(user => {
+            if (!q) return true;
+            return String(user.id).toLowerCase().includes(q) || String(user.name || '').toLowerCase().includes(q);
+        });
+
         const hrContainer = document.getElementById('hrListContainer');
         hrContainer.innerHTML = '';
-        allowedUsers.forEach(user => {
-            const displayName = user.name ? `${user.id} — ${user.name}` : user.id;
-            const safeKey = String(user._key || toDbKey(user.id)).replace(/'/g, "\\'");
-            const safeId = String(user.id).replace(/'/g, "\\'");
-            hrContainer.innerHTML += `
-                <div class="list-item">
-                    <span>${displayName}</span>
-                    <span class="delete-btn" onclick="removeHr('${safeKey}', '${safeId}')">حظر / حذف</span>
-                </div>
-            `;
+        if (filteredUsers.length === 0) {
+            hrContainer.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12px; padding:10px;">لا توجد نتائج مطابقة</div>';
+        } else {
+            filteredUsers.forEach(user => {
+                const displayName = user.name ? `${user.id} — ${user.name}` : user.id;
+                const safeKey = String(user._key || toDbKey(user.id)).replace(/'/g, "\\'");
+                const safeId = String(user.id).replace(/'/g, "\\'");
+                hrContainer.innerHTML += `
+                    <div class="list-item">
+                        <span>${displayName}</span>
+                        <span class="delete-btn" onclick="removeHr('${safeKey}', '${safeId}')">حظر / حذف</span>
+                    </div>
+                `;
+            });
+        }
+
+        const filteredLogs = returnLogs.filter(log => {
+            if (!q) return true;
+            return String(log.hrId || '').toLowerCase().includes(q) || String(log.result || '').toLowerCase().includes(q);
         });
 
         const logsContainer = document.getElementById('logsContainer');
         logsContainer.innerHTML = '';
-        if (returnLogs.length === 0) {
-            logsContainer.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12px; padding:10px;">لا توجد عمليات مسجلة حتى الآن</div>';
+        if (filteredLogs.length === 0) {
+            logsContainer.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12px; padding:10px;">لا توجد عمليات مسجلة مطابقة</div>';
             return;
         }
 
-        returnLogs.slice().reverse().forEach(log => {
+        filteredLogs.slice().reverse().forEach(log => {
             const reasonText = log.reason ? `<div style="font-size:11px; color:var(--bad-text);">السبب: ${log.reason}</div>` : '';
             logsContainer.innerHTML += `
                 <div class="list-item" style="flex-direction: column; align-items: flex-start; gap: 2px;">
